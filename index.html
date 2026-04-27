@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISTOK.AI — Глубина рождает свет</title>
+<meta name="description" content="ISTOK.AI — AI-консалтинг и услуги с искусственным интеллектом. От идеи до результата.">
+
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-deep: #0A0E27;
+  --bg-dark: #0F1335;
+  --bg-card: #141940;
+  --blue: #4F7DF7;
+  --purple: #8B5CF6;
+  --teal: #06D6A0;
+  --white: #F8F9FF;
+  --gray: #94A3B8;
+  --gray-dark: #64748B;
+  --gradient: linear-gradient(135deg, #4F7DF7, #8B5CF6, #06D6A0);
+  --gradient-btn: linear-gradient(135deg, #4F7DF7, #8B5CF6);
+  --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-deep);
+  color: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { 
+  background: linear-gradient(var(--blue), var(--purple)); 
+  border-radius: 3px; 
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nodeFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -4px); }
+  50% { transform: translate(-2px, -7px); }
+  75% { transform: translate(-4px, -2px); }
+}
+
+@keyframes nodeFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-4px, 3px); }
+  50% { transform: translate(3px, 5px); }
+  75% { transform: translate(5px, -3px); }
+}
+
+@keyframes dropGlow {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(79,125,247,0.3)); }
+  50% { filter: drop-shadow(0 0 30px rgba(139,92,246,0.5)); }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.4s ease;
+  background: transparent;
+}
+
+.header.scrolled {
+  background: rgba(10, 14, 39, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(79, 125, 247, 0.1);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 200;
+  letter-spacing: 6px;
+  color: var(--white);
+}
+
+.nav-logo .dot { color: var(--purple); }
+.nav-logo .ai { color: var(--blue); font-weight: 700; }
+
+.nav-logo-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--gray);
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient);
+  transition: width 0.3s ease;
+  border-radius: 1px;
+}
+
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  padding: 8px 24px !important;
+  background: var(--gradient-btn) !important;
+  color: var(--white) !important;
+  border-radius: 25px;
+  font-weight: 500;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.nav-cta::after { display: none !important; }
+
+.nav-cta:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 4px 25px rgba(79, 125, 247, 0.4) !important;
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.burger span {
+  width: 25px;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.3s ease;
+  border-radius: 1px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 30px 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero-logo-wrapper {
+  margin-bottom: 40px;
+  animation: float 6s ease-in-out infinite, dropGlow 4s ease-in-out infinite;
+}
+
+.hero-logo-svg {
+  width: 180px;
+  height: 220px;
+  margin: 0 auto;
+}
+
+.hero-logo-svg .node-group-1 { animation: nodeFloat1 8s ease-in-out infinite; }
+.hero-logo-svg .node-group-2 { animation: nodeFloat2 7s ease-in-out infinite; }
+
+.hero-title {
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 200;
+  letter-spacing: 15px;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+
+.hero-title .dot { color: var(--purple); }
+.hero-title .ai { 
+  font-weight: 700; 
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-slogan {
+  font-size: clamp(14px, 2.5vw, 20px);
+  letter-spacing: 6px;
+  color: var(--gray);
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.hero-slogan-en {
+  font-size: clamp(11px, 1.5vw, 14px);
+  letter-spacing: 4px;
+  color: var(--gray-dark);
+  margin-bottom: 50px;
+  font-style: italic;
+}
+
+.hero-line {
+  width: 120px;
+  height: 2px;
+  background: var(--gradient);
+  margin: 0 auto 50px;
+  border-radius: 1px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 40px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: none;
+  font-family: var(--font);
+}
+
+.btn-primary {
+  background: var(--gradient-btn);
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(79, 125, 247, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 35px rgba(79, 125, 247, 0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-secondary:hover {
+  border-color: var(--blue);
+  background: rgba(79, 125, 247, 0.1);
+  transform: translateY(-3px);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.5;
+  animation: float 3s ease-in-out infinite;
+}
+
+.scroll-indicator span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 1.5px solid var(--gray);
+  border-bottom: 1.5px solid var(--gray);
+  transform: rotate(45deg);
+}
+
+.section {
+  padding: 100px 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 200;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.section-title em {
+  font-style: normal;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 400;
+}
+
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--gradient);
+  margin-bottom: 40px;
+  border-radius: 1px;
+}
+
+.mission {
+  background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-dark) 100%);
+  padding: 100px 30px;
+}
+
+.mission-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.mission-text p {
+  font-size: 17px;
+  color: var(--gray);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.mission-text .highlight {
+  color: var(--white);
+  font-weight: 400;
+}
+
+.mission-quote {
+  position: relative;
+  padding: 35px 40px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  border-left: 3px solid var(--purple);
+}
+
+.mission-quote::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-size: 80px;
+  color: var(--purple);
+  opacity: 0.15;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.mission-quote p {
+  font-size: 18px;
+  color: var(--white);
+  font-style: italic;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.mission-quote .quote-author {
+  font-size: 13px;
+  color: var(--gray-dark);
+  font-style: normal;
+  letter-spacing: 2px;
+}
+
+.services {
+  padding: 100px 30px;
+  background: var(--bg-deep);
+}
+
+.services-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.service-card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 45px 35px;
+  transition: all 0.4s ease;
+  border: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(79, 125, 247, 0.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.service-icon.blue { background: rgba(79, 125, 247, 0.12); }
+.service-icon.purple { background: rgba(139, 92, 246, 0.12); }
+.service-icon.teal { background: rgba(6, 214, 160, 0.12); }
+
+.service-card h3 {
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.service-card p {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-list li {
+  font-size: 13px;
+  color: var(--gray);
+  padding-left: 18px;
+  position: relative;
+}
+
+.service-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-size: 12px;
+}
+
+.service-card.featured {
+  border-color: rgba(139, 92, 246, 0.2);
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(139,92,246,0.08) 100%);
+}
+
+.service-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: var(--gradient-btn);
+  border-radius: 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.how-it-works {
+  padding: 100px 30px;
+  background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-dark) 100%);
+}
+
+.how-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.how-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.steps::before {
+  content: '';
+  position: absolute;
+  left: 39px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--blue), var(--purple), var(--teal));
+  opacity: 0.3;
+}
+
+.step {
+  display: flex;
+  gap: 40px;
+  padding: 30px 0;
+  position: relative;
+}
+
+.step-number {
+  width: 80px;
+  height: 80px;
+  min-width: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 200;
+  background: var(--bg-card);
+  border: 2px solid rgba(79, 125, 247, 0.3);
+  position: relative;
+  z-index: 2;
+  transition: all 0.4s ease;
+}
+
+.step:hover .step-number {
+  border-color: var(--blue);
+  box-shadow: 0 0 30px rgba(79, 125, 247, 0.2);
+}
+
+.step-content h3 {
+  font-size: 22px;
+  font-weight: 300;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.step-content p {
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+.portfolio {
+  padding: 100px 30px;
+  background: var(--bg-deep);
+  text-align: center;
+}
+
+.portfolio-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.portfolio-placeholder {
+  padding: 60px 40px;
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 1px dashed rgba(79, 125, 247, 0.2);
+  margin-top: 40px;
+}
+
+.portfolio-placeholder .coming-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.portfolio-placeholder h3 {
+  font-size: 22px;
+  font-weight: 300;
+  margin-bottom: 10px;
+}
+
+.portfolio-placeholder p {
+  color: var(--gray);
+  font-size: 15px;
+}
+
+.contact {
+  padding: 100px 30px;
+  background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-dark) 100%);
+}
+
+.contact-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-channels {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+.contact-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 30px 35px;
+  min-width: 160px;
+  transition: all 0.4s ease;
+  border: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(79, 125, 247, 0.2);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.contact-card .icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.contact-card .name {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.contact-card .detail {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.footer {
+  padding: 40px 30px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--gray-dark);
+  letter-spacing: 1px;
+}
+
+.footer-tag {
+  font-size: 11px;
+  color: var(--gray-dark);
+  letter-spacing: 2px;
+}
+
+.footer-tag span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(10, 14, 39, 0.98);
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    z-index: 1000;
+  }
+  
+  .nav-links.active a { font-size: 20px; }
+  
+  .mission-inner { 
+    grid-template-columns: 1fr; 
+    gap: 40px;
+  }
+  
+  .services-grid { 
+    grid-template-columns: 1fr; 
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .step { gap: 20px; }
+  .step-number { 
+    width: 60px; 
+    height: 60px; 
+    min-width: 60px; 
+    font-size: 22px; 
+  }
+  .steps::before { left: 29px; }
+  
+  .hero-title { letter-spacing: 8px; }
+  .hero-slogan { letter-spacing: 3px; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 100px 20px 60px; }
+  .hero-logo-svg { width: 140px; height: 170px; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn { width: 100%; max-width: 280px; text-align: center; }
+  .contact-channels { flex-direction: column; align-items: center; }
+  .footer-inner { justify-content: center; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header" id="header">
+  <div class="nav-container">
+    <a href="#hero" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="10" fill="none" stroke="#4F7DF7" stroke-width="0.5" opacity="0.2"/>
+        <line x1="16" y1="16" x2="8" y2="8" stroke="#4F7DF7" stroke-width="1" opacity="0.5"/>
+        <line x1="16" y1="16" x2="24" y2="9" stroke="#8B5CF6" stroke-width="1" opacity="0.5"/>
+        <line x1="16" y1="16" x2="25" y2="20" stroke="#06D6A0" stroke-width="0.8" opacity="0.4"/>
+        <line x1="16" y1="16" x2="9" y2="23" stroke="#4F7DF7" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="8" cy="8" r="1.5" fill="#4F7DF7"/>
+        <circle cx="24" cy="9" r="1.5" fill="#8B5CF6"/>
+        <circle cx="25" cy="20" r="1.2" fill="#06D6A0"/>
+        <circle cx="9" cy="23" r="1.2" fill="#4F7DF7"/>
+        <circle cx="16" cy="16" r="3.5" fill="url(#navGrad)"/>
+        <circle cx="16" cy="16" r="1.8" fill="#F8F9FF"/>
+        <defs>
+          <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#4F7DF7"/>
+            <stop offset="100%" style="stop-color:#8B5CF6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      ISTOK<span class="dot">.</span><span class="ai">AI</span>
+    </a>
+    
+    <nav class="nav-links" id="navLinks">
+      <a href="#mission">Миссия</a>
+      <a href="#services">Услуги</a>
+      <a href="#how">Как мы работаем</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#contact" class="nav-cta">Связаться</a>
+    </nav>
+    
+    <div class="burger" id="burger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <canvas class="hero-bg" id="particleCanvas"></canvas>
+  
+  <div class="hero-content">
+    
+    <div class="hero-logo-wrapper">
+      <svg class="hero-logo-svg" viewBox="0 0 200 240">
+        <defs>
+          <linearGradient id="dropGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#4F7DF7"/>
+            <stop offset="50%" style="stop-color:#8B5CF6"/>
+            <stop offset="100%" style="stop-color:#06D6A0"/>
+          </linearGradient>
+          <filter id="heroGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="softGlow">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        
+        <ellipse cx="100" cy="215" rx="40" ry="6" fill="none" 
+                 stroke="#4F7DF7" stroke-width="0.6" opacity="0.15">
+          <animate attributeName="rx" values="30;60;30" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.2;0;0.2" dur="4s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="100" cy="215" rx="25" ry="4" fill="none" 
+                 stroke="#8B5CF6" stroke-width="0.6" opacity="0.2">
+          <animate attributeName="rx" values="20;45;20" dur="3.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.25;0;0.25" dur="3.5s" repeatCount="indefinite"/>
+        </ellipse>
+        
+        <path d="M100 25 Q100 25 135 105 Q160 155 160 175 
+                 Q160 210 100 215 Q40 210 40 175 
+                 Q40 155 65 105 Q100 25 100 25Z" 
+              fill="none" stroke="url(#dropGrad)" stroke-width="1.5" 
+              filter="url(#heroGlow)" opacity="0.7"/>
+        
+        <g class="node-group-1">
+          <line x1="100" y1="90" x2="75" y2="135" stroke="#4F7DF7" 
+                stroke-width="1" opacity="0.4" filter="url(#heroGlow)"/>
+          <line x1="100" y1="90" x2="125" y2="130" stroke="#8B5CF6" 
+                stroke-width="1" opacity="0.4" filter="url(#heroGlow)"/>
+          <line x1="100" y1="90" x2="100" y2="65" stroke="#8B5CF6" 
+                stroke-width="0.8" opacity="0.3"/>
+          <line x1="100" y1="90" x2="85" y2="110" stroke="#4F7DF7" 
+                stroke-width="0.8" opacity="0.3"/>
+          <line x1="100" y1="90" x2="118" y2="108" stroke="#06D6A0" 
+                stroke-width="0.8" opacity="0.3"/>
+        </g>
+        
+        <g class="node-group-2">
+          <line x1="75" y1="135" x2="100" y2="180" stroke="#8B5CF6" 
+                stroke-width="1" opacity="0.4" filter="url(#heroGlow)"/>
+          <line x1="125" y1="130" x2="100" y2="180" stroke="#06D6A0" 
+                stroke-width="1" opacity="0.4" filter="url(#heroGlow)"/>
+          <line x1="75" y1="135" x2="90" y2="160" stroke="#4F7DF7" 
+                stroke-width="0.8" opacity="0.3"/>
+          <line x1="125" y1="130" x2="112" y2="158" stroke="#8B5CF6" 
+                stroke-width="0.8" opacity="0.3"/>
+          <line x1="90" y1="160" x2="112" y2="158" stroke="#06D6A0" 
+                stroke-width="0.6" opacity="0.25"/>
+        </g>
+        
+        <circle cx="100" cy="65" r="2.5" fill="#8B5CF6" opacity="0.6"/>
+        <circle cx="85" cy="110" r="2.5" fill="#4F7DF7" opacity="0.6"/>
+        <circle cx="118" cy="108" r="2.5" fill="#06D6A0" opacity="0.6"/>
+        <circle cx="75" cy="135" r="3" fill="#4F7DF7" opacity="0.7"/>
+        <circle cx="125" cy="130" r="3" fill="#8B5CF6" opacity="0.7"/>
+        <circle cx="90" cy="160" r="2.5" fill="#4F7DF7" opacity="0.6"/>
+        <circle cx="112" cy="158" r="2.5" fill="#8B5CF6" opacity="0.6"/>
+        <circle cx="100" cy="180" r="3.5" fill="#06D6A0" opacity="0.7" filter="url(#heroGlow)"/>
+        
+        <circle cx="100" cy="90" r="8" fill="url(#dropGrad)" filter="url(#softGlow)">
+          <animate attributeName="r" values="7;9;7" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="100" cy="90" r="4" fill="#F8F9FF"/>
+      </svg>
+    </div>
+    
+    <h1 class="hero-title">ISTOK<span class="dot">.</span><span class="ai">AI</span></h1>
+    
+    <p class="hero-slogan">Глубина рождает свет</p>
+    <p class="hero-slogan-en">Intelligence from the Source</p>
+    
+    <div class="hero-line"></div>
+    
+    <div class="hero-buttons">
+      <a href="#services" class="btn btn-primary">Узнать возможности</a>
+      <a href="#contact" class="btn btn-secondary">Начать проект</a>
+    </div>
+  </div>
+  
+  <div class="scroll-indicator">
+    <span>scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="mission-inner">
+    <div class="mission-text animate-on-scroll">
+      <div class="section-label">Философия</div>
+      <h2 class="section-title">Мы не просто используем <em>ИИ</em>.<br>Мы находим <em>исток</em> решений.</h2>
+      <div class="section-divider"></div>
+      <p>
+        <span class="highlight">ISTOK.AI</span> — это точка, где технологии искусственного 
+        интеллекта встречаются с глубоким пониманием бизнеса. Мы верим: у каждой проблемы есть 
+        <span class="highlight">первопричина</span>, а у каждого бизнеса — 
+        <span class="highlight">скрытый потенциал</span>.
+      </p>
+      <p>
+        Наш подход основан на <span class="highlight">Теории ограничений</span> Элияху Голдратта, 
+        усиленной возможностями AI. Мы не лечим симптомы — мы находим корневую причину 
+        и превращаем ограничение в точку роста.
+      </p>
+      <p>
+        От создания контента до трансформации бизнес-процессов — 
+        всё начинается с <span class="highlight">истока</span>.
+      </p>
+    </div>
+    
+    <div class="mission-quote animate-on-scroll">
+      <p>Скажите мне, как вы меня измеряете, и я скажу вам, как я буду себя вести.</p>
+      <div class="quote-author">— ЭЛИЯХУ ГОЛДРАТТ</div>
+      <br>
+      <p>Мы находим одно ограничение, которое сдерживает всю систему — и снимаем его.</p>
+      <div class="quote-author">— ФИЛОСОФИЯ ISTOK.AI</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-header animate-on-scroll">
+      <div class="section-label">Что мы делаем</div>
+      <h2 class="section-title">Полный спектр <em>AI-решений</em></h2>
+      <div class="section-divider" style="margin: 20px auto 0;"></div>
+    </div>
+    
+    <div class="services-grid">
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon blue">🌱</div>
+        <h3>Старт</h3>
+        <p>Визуальный контент и тексты с помощью AI — быстро, качественно, доступно.</p>
+        <ul class="service-list">
+          <li>Логотипы и фирменный стиль</li>
+          <li>Нейрофотосессии</li>
+          <li>Рекламные креативы</li>
+          <li>Карточки для маркетплейсов</li>
+          <li>Копирайтинг и переводы</li>
+          <li>Презентации</li>
+        </ul>
+      </div>
+      
+      <div class="service-card featured animate-on-scroll">
+        <div class="service-badge">Популярное</div>
+        <div class="service-icon purple">🚀</div>
+        <h3>Рост</h3>
+        <p>Цифровые продукты и автоматизация — ваш бизнес начинает работать умнее.</p>
+        <ul class="service-list">
+          <li>Разработка сайтов с AI</li>
+          <li>SEO-оптимизация</li>
+          <li>Чат-боты (Telegram, WhatsApp)</li>
+          <li>Цифровые аватары</li>
+          <li>AI-видео до 1 мин</li>
+          <li>Прогревы и контент-планы</li>
+          <li>Автоматизация процессов</li>
+        </ul>
+      </div>
+      
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon teal">💎</div>
+        <h3>Трансформация</h3>
+        <p>Стратегический AI-консалтинг и метод Голдратта — для тех, кто хочет прорыва.</p>
+        <ul class="service-list">
+          <li>AI-аудит и стратегия внедрения</li>
+          <li>Обучение команд работе с AI</li>
+          <li>TOC-консалтинг + AI-аналитика</li>
+          <li>Поиск ограничений системы</li>
+          <li>Бизнес-аналитика с AI</li>
+          <li>Разработка AI-стратегии</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="how">
+  <div class="how-inner">
+    <div class="how-header animate-on-scroll">
+      <div class="section-label">Процесс</div>
+      <h2 class="section-title">Четыре шага от <em>идеи</em> к <em>результату</em></h2>
+      <div class="section-divider" style="margin: 20px auto 0;"></div>
+    </div>
+    
+    <div class="steps">
+      <div class="step animate-on-scroll">
+        <div class="step-number">01</div>
+        <div class="step-content">
+          <h3>Слушаем и исследуем</h3>
+          <p>Погружаемся в вашу задачу. Находим корневую проблему — то самое ограничение, 
+             которое не даёт системе работать на полную. Бесплатная консультация 30 минут.</p>
+        </div>
+      </div>
+      
+      <div class="step animate-on-scroll">
+        <div class="step-number">02</div>
+        <div class="step-content">
+          <h3>Проектируем решение</h3>
+          <p>Подбираем оптимальный набор AI-инструментов под вашу задачу. 
+             Составляем план работ, согласуем сроки и бюджет. Прозрачно и понятно.</p>
+        </div>
+      </div>
+      
+      <div class="step animate-on-scroll">
+        <div class="step-number">03</div>
+        <div class="step-content">
+          <h3>Создаём и внедряем</h3>
+          <p>Работаем в тесной связке с вами. Промежуточные результаты на каждом этапе. 
+             Корректировки включены — пока не скажете «вау».</p>
+        </div>
+      </div>
+      
+      <div class="step animate-on-scroll">
+        <div class="step-number">04</div>
+        <div class="step-content">
+          <h3>Запускаем и растём</h3>
+          <p>Передаём готовый результат. Обучаем вашу команду. 
+             Поддерживаем после запуска. Измеряем эффект. Масштабируем успех.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-inner">
+    <div class="animate-on-scroll">
+      <div class="section-label">Портфолио</div>
+      <h2 class="section-title">Наши <em>проекты</em></h2>
+      <div class="section-divider" style="margin: 20px auto 0;"></div>
+    </div>
+    
+    <div class="portfolio-placeholder animate-on-scroll">
+      <div class="coming-icon">🚀</div>
+      <h3>Скоро здесь появятся кейсы</h3>
+      <p>Мы готовим первые проекты, которые покажут силу AI в действии. 
+         Хотите стать первым кейсом? Получите специальные условия.</p>
+      <br>
+      <a href="#contact" class="btn btn-primary" style="display:inline-block;">
+        Стать первым клиентом
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="animate-on-scroll">
+      <div class="section-label">Контакты</div>
+      <h2 class="section-title">Давайте <em>начнём</em></h2>
+      <div class="section-divider" style="margin: 20px auto 0;"></div>
+      <p style="color: var(--gray); margin-top: 20px; font-size: 16px;">
+        Бесплатная консультация — 30 минут. Расскажите о задаче, мы предложим решение.
+      </p>
+    </div>
+    
+    <div class="contact-channels animate-on-scroll">
+      <a href="https://t.me/" target="_blank" class="contact-card">
+        <div class="icon">✈️</div>
+        <div class="name">Telegram</div>
+        <div class="detail">Быстрая связь</div>
+      </a>
+      
+      <a href="https://wa.me/" target="_blank" class="contact-card">
+        <div class="icon">💬</div>
+        <div class="name">WhatsApp</div>
+        <div class="detail">Написать</div>
+      </a>
+      
+      <a href="https://vk.com/" target="_blank" class="contact-card">
+        <div class="icon">🔵</div>
+        <div class="name">VKontakte</div>
+        <div class="detail">Сообщество</div>
+      </a>
+      
+      <a href="mailto:hello@istok.ai" class="contact-card">
+        <div class="icon">📧</div>
+        <div class="name">Email</div>
+        <div class="detail">hello@istok.ai</div>
+      </a>
+    </div>
+    
+    <p style="color: var(--gray-dark); margin-top: 40px; font-size: 13px; letter-spacing: 1px;">
+      📍 Усть-Каменогорск, Казахстан · Работаем по всему миру
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-copy">© 2025 ISTOK.AI — Serg Cobron</div>
+    <div class="footer-tag"><span>#ИИсток</span> · Глубина рождает свет</div>
+  </div>
+</footer>
+
+<script>
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+function toggleMenu() {
+  const nav = document.getElementById('navLinks');
+  nav.classList.toggle('active');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('active');
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => {
+  observer.observe(el);
+});
+
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const particles = [];
+const PARTICLE_COUNT = 60;
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.radius = Math.random() * 1.5 + 0.5;
+    this.opacity = Math.random() * 0.3 + 0.1;
+    
+    const colors = ['79,125,247', '139,92,246', '6,214,160'];
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+  
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    
+    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+  }
+  
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+  particles.push(new Particle());
+}
+
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist < 150) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(79, 125, 247, ${0.06 * (1 - dist / 150)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  particles.forEach(p => {
+    p.update();
+    p.draw();
+  });
+  
+  drawConnections();
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
